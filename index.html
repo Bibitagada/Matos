@@ -1,0 +1,867 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.65">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; color: #000000; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; color: #000000; -webkit-text-stroke: #000000; min-height: 14.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Songti SC'; color: #000000; -webkit-text-stroke: #000000}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 12.0px 'Songti SC'; font-kerning: none}
+    span.s3 {font: 12.0px Times; font-kerning: none}
+    span.s4 {font: 12.0px 'Lucida Grande'; font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="fr"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;title&gt;Pack &amp; Summit&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1">&lt;style&gt;</span></p>
+<p class="p1"><span class="s1">:root {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>--bg:#0f0f0e; --bg2:#181817; --bg3:#222220; --bg4:#2c2c2a;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>--bd:rgba(255,255,255,0.07); --bd2:rgba(255,255,255,0.13);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>--t:#e2e0d8; --t2:#888680; --t3:#52504c;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>--lime:#c6e55c; --lime2:#8aaa2e; --limebg:rgba(198,229,92,0.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>--red:#e07878; --redbg:rgba(224,120,120,0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>--amb:#e0b878; --ambbg:rgba(224,184,120,0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>--blu:#78b8e0; --blubg:rgba(120,184,224,0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>--r:5px; --r2:8px;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}</span></p>
+<p class="p1"><span class="s1">html{font-size:13px}</span></p>
+<p class="p1"><span class="s1">body{background:var(--bg);color:var(--t);font-family:'Helvetica Neue',Arial,sans-serif;line-height:1.5;min-height:100vh}</span></p>
+<p class="p1"><span class="s1">#app{display:flex;flex-direction:column;min-height:100vh}</span></p>
+<p class="p1"><span class="s1">.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--bd);flex-wrap:wrap;gap:8px;background:var(--bg2);position:sticky;top:0;z-index:10}</span></p>
+<p class="p1"><span class="s1">.logo{font-size:15px;font-weight:700;letter-spacing:-.01em}.logo em{color:var(--lime);font-style:normal}</span></p>
+<p class="p1"><span class="s1">.top-actions{display:flex;gap:6px;flex-wrap:wrap}</span></p>
+<p class="p1"><span class="s1">.tabs-row{display:flex;overflow-x:auto;border-bottom:1px solid var(--bd);background:var(--bg2);scrollbar-width:none}</span></p>
+<p class="p1"><span class="s1">.tabs-row::-webkit-scrollbar{display:none}</span></p>
+<p class="p1"><span class="s1">.tab{padding:10px 16px;white-space:nowrap;font-size:12px;color:var(--t2);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;transition:color .12s,border-color .12s}</span></p>
+<p class="p1"><span class="s1">.tab:hover{color:var(--t)}.tab.active{color:var(--lime);border-bottom-color:var(--lime)}</span></p>
+<p class="p1"><span class="s1">.layout{display:flex;flex:1}</span></p>
+<p class="p1"><span class="s1">.sidebar{width:216px;flex-shrink:0;border-right:1px solid var(--bd);padding:14px 11px;display:flex;flex-direction:column;gap:14px;background:var(--bg2)}</span></p>
+<p class="p1"><span class="s1">.sb-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:5px}</span></p>
+<p class="p1"><span class="s1">.sb-search{width:100%;padding:7px 9px;background:var(--bg3);border:1px solid var(--bd);border-radius:var(--r);color:var(--t);font-size:12px;outline:none}</span></p>
+<p class="p1"><span class="s1">.sb-search::placeholder{color:var(--t3)}.sb-search:focus{border-color:var(--bd2)}</span></p>
+<p class="p1"><span class="s1">.f-list{display:flex;flex-direction:column;gap:2px}</span></p>
+<p class="p1"><span class="s1">.f-btn{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r);background:none;border:none;color:var(--t2);font-size:12px;cursor:pointer;text-align:left;transition:background .1s,color .1s}</span></p>
+<p class="p1"><span class="s1">.f-btn:hover{background:var(--bg3);color:var(--t)}.f-btn.on{background:var(--limebg);color:var(--lime)}</span></p>
+<p class="p1"><span class="s1">.f-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}</span></p>
+<p class="p1"><span class="s1">.sb-div{border:none;border-top:1px solid var(--bd)}</span></p>
+<p class="p1"><span class="s1">.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}</span></p>
+<p class="p1"><span class="s1">.stat-box{background:var(--bg3);border-radius:var(--r);padding:8px 10px}</span></p>
+<p class="p1"><span class="s1">.stat-n{font-size:18px;font-weight:600;line-height:1.1}.stat-n.lime{color:var(--lime)}</span></p>
+<p class="p1"><span class="s1">.stat-l{font-size:10px;color:var(--t3);margin-top:1px}</span></p>
+<p class="p1"><span class="s1">.pbar-w{margin-top:2px}.pbar-top{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:5px}</span></p>
+<p class="p1"><span class="s1">.pbar{height:3px;background:var(--bg4);border-radius:2px;overflow:hidden}</span></p>
+<p class="p1"><span class="s1">.pbar-fill{height:100%;background:var(--lime);border-radius:2px;transition:width .4s}</span></p>
+<p class="p1"><span class="s1">.sb-acts{display:flex;flex-direction:column;gap:5px}</span></p>
+<p class="p1"><span class="s1">.content{flex:1;padding:18px 20px;min-width:0;overflow-x:hidden}</span></p>
+<p class="p1"><span class="s1">.section{margin-bottom:10px}</span></p>
+<p class="p1"><span class="s1">.sec-head{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:var(--r);background:var(--bg3);border:1px solid var(--bd);cursor:pointer;user-select:none;transition:background .1s}</span></p>
+<p class="p1"><span class="s1">.sec-head:hover{background:var(--bg4)}</span></p>
+<p class="p1"><span class="s1">.sec-left{display:flex;align-items:center;gap:8px}</span></p>
+<p class="p1"><span class="s1">.sec-name{font-size:12px;font-weight:600;letter-spacing:.02em}</span></p>
+<p class="p1"><span class="s1">.sec-right{display:flex;align-items:center;gap:8px}</span></p>
+<p class="p1"><span class="s1">.sec-pct{font-size:10px;color:var(--t3)}</span></p>
+<p class="p1"><span class="s1">.sec-mini{width:48px;height:2px;background:var(--bg);border-radius:1px;overflow:hidden}</span></p>
+<p class="p1"><span class="s1">.sec-mini-f{height:100%;background:var(--lime);border-radius:1px}</span></p>
+<p class="p1"><span class="s1">.sec-arr{font-size:9px;color:var(--t3);transition:transform .18s}.sec-arr.open{transform:rotate(90deg)}</span></p>
+<p class="p1"><span class="s1">.items-w{margin-top:3px;display:flex;flex-direction:column;gap:2px}</span></p>
+<p class="p1"><span class="s1">.item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--r);border:1px solid var(--bd);background:var(--bg2);transition:background .1s,border-color .1s}</span></p>
+<p class="p1"><span class="s1">.item:hover{background:var(--bg3)}.item.done{background:rgba(198,229,92,0.04);border-color:rgba(198,229,92,0.15)}.item.hidden{display:none}</span></p>
+<p class="p1"><span class="s1">.cb{width:15px;height:15px;flex-shrink:0;border:1px solid var(--bd2);border-radius:3px;background:var(--bg3);cursor:pointer;appearance:none;-webkit-appearance:none;position:relative;transition:all .1s}</span></p>
+<p class="p1"><span class="s1">.cb:checked{background:var(--lime);border-color:var(--lime)}</span></p>
+<p class="p1"><span class="s1">.cb:checked::after{content:'';position:absolute;left:4px;top:1px;width:4px;height:8px;border:1.5px solid var(--bg);border-top:none;border-left:none;transform:rotate(45deg)}</span></p>
+<p class="p1"><span class="s1">.item-body{flex:1;min-width:0}</span></p>
+<p class="p1"><span class="s1">.item-name{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</span></p>
+<p class="p1"><span class="s1">.item.done .item-name{color:var(--t3);text-decoration:line-through}</span></p>
+<p class="p1"><span class="s1">.badges{display:flex;gap:3px;flex-shrink:0}</span></p>
+<p class="p1"><span class="s1">.badge{font-size:9px;padding:1px 5px;border-radius:10px;font-weight:600;letter-spacing:.03em}</span></p>
+<p class="p1"><span class="s1">.b-e{background:var(--redbg);color:var(--red)}.b-s{background:var(--redbg);color:#e0a878}</span></p>
+<p class="p1"><span class="s1">.b-c{background:var(--blubg);color:var(--blu)}.b-x{background:var(--ambbg);color:var(--amb)}</span></p>
+<p class="p1"><span class="s1">.qty-ctrl{display:flex;align-items:center;gap:3px;flex-shrink:0}</span></p>
+<p class="p1"><span class="s1">.q-btn{width:20px;height:20px;border-radius:3px;border:1px solid var(--bd);background:var(--bg4);color:var(--t2);cursor:pointer;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .1s}</span></p>
+<p class="p1"><span class="s1">.q-btn:hover{background:var(--bg3);color:var(--t)}</span></p>
+<p class="p1"><span class="s1">.q-val{font-size:12px;min-width:18px;text-align:center}</span></p>
+<p class="p1"><span class="s1">.item-w{font-size:10px;color:var(--t3);min-width:38px;text-align:right;flex-shrink:0}</span></p>
+<p class="p1"><span class="s1">.item-w.heavy{color:var(--amb)}</span></p>
+<p class="p1"><span class="s1">.no-res{color:var(--t3);font-size:12px;padding:16px 0}</span></p>
+<p class="p1"><span class="s1">.export-bar{display:flex;gap:6px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--bd);background:var(--bg2)}</span></p>
+<p class="p1"><span class="s1">.btn{padding:6px 13px;border-radius:var(--r);border:1px solid var(--bd2);background:var(--bg3);color:var(--t);cursor:pointer;font-size:12px;transition:background .1s;white-space:nowrap}</span></p>
+<p class="p1"><span class="s1">.btn:hover{background:var(--bg4)}.btn.lime{background:var(--limebg);border-color:var(--lime2);color:var(--lime)}.btn.lime:hover{background:rgba(198,229,92,0.15)}</span></p>
+<p class="p1"><span class="s1">.btn.danger{border-color:rgba(224,120,120,0.3);color:var(--red)}.btn-sm{padding:5px 10px;font-size:11px}</span></p>
+<p class="p1"><span class="s1">.legend{display:flex;gap:14px;flex-wrap:wrap;padding:6px 20px;border-bottom:1px solid var(--bd);background:var(--bg)}</span></p>
+<p class="p1"><span class="s1">.leg{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--t3)}</span></p>
+<p class="p1"><span class="s1">.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;align-items:center;justify-content:center;padding:20px}</span></p>
+<p class="p1"><span class="s1">.modal-bg.open{display:flex}</span></p>
+<p class="p1"><span class="s1">.modal{background:var(--bg2);border:1px solid var(--bd2);border-radius:var(--r2);padding:20px;width:100%;max-width:520px;max-height:80vh;overflow-y:auto}</span></p>
+<p class="p1"><span class="s1">.modal h2{font-size:14px;font-weight:600;margin-bottom:12px}</span></p>
+<p class="p1"><span class="s1">.modal p,.modal li{font-size:12px;color:var(--t2);line-height:1.7}</span></p>
+<p class="p1"><span class="s1">.modal ul{padding-left:16px}</span></p>
+<p class="p1"><span class="s1">.modal pre{background:var(--bg3);border-radius:var(--r);padding:10px;font-size:11px;color:var(--t2);overflow-x:auto;margin:8px 0;white-space:pre-wrap;word-break:break-word}</span></p>
+<p class="p1"><span class="s1">.modal-foot{display:flex;justify-content:flex-end;margin-top:14px}</span></p>
+<p class="p1"><span class="s1">@media(max-width:640px){.sidebar{display:none}.content{padding:12px}}</span></p>
+<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="app"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="topbar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="logo"&gt;Pack &lt;em&gt;&amp;&lt;/em&gt; Summit&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="top-actions"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-sm" onclick="openHelp()"&gt;Aide JSON&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-sm lime" onclick="exportPDF('checked')"&gt;PDF validée&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-sm" onclick="exportPDF('missing')"&gt;PDF à acheter&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="tabs-row" id="tabs-row"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="legend"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="leg"&gt;&lt;span class="badge b-e"&gt;essentiel&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="leg"&gt;&lt;span class="badge b-s"&gt;sécurité&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="leg"&gt;&lt;span class="badge b-x"&gt;partagé cordée&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="leg"&gt;&lt;span class="badge b-c"&gt;confort&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="layout"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="sidebar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div&gt;&lt;div class="sb-label"&gt;Recherche&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;input class="sb-search" type="text" id="q" placeholder="Item..." oninput="render()"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div&gt;&lt;div class="sb-label"&gt;Filtrer&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="f-list"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="f-btn on" id="f-all" onclick="setF('all')"&gt;&lt;span class="f-dot" style="background:var(--t2)"&gt;&lt;/span&gt;Tout&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="f-btn" id="f-checked" onclick="setF('checked')"&gt;&lt;span class="f-dot" style="background:var(--lime)"&gt;&lt;/span&gt;Validés&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="f-btn" id="f-missing" onclick="setF('missing')"&gt;&lt;span class="f-dot" style="background:var(--amb)"&gt;&lt;/span&gt;Manquants&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="f-btn" id="f-essential" onclick="setF('essential')"&gt;&lt;span class="f-dot" style="background:var(--red)"&gt;&lt;/span&gt;Essentiels&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;hr class="sb-div"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div&gt;&lt;div class="sb-label"&gt;Stats&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="stat-grid" id="stats"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="pbar-w"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="pbar-top"&gt;&lt;span&gt;Progression&lt;/span&gt;&lt;span id="pct"&gt;0%&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="pbar"&gt;&lt;div class="pbar-fill" id="pbar-fill" style="width:0"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;hr class="sb-div"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div&gt;&lt;div class="sb-label"&gt;Actions&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="sb-acts"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="btn btn-sm" onclick="checkAll()"&gt;Tout cocher&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="btn btn-sm" onclick="uncheckAll()"&gt;Tout décocher&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="btn btn-sm danger" onclick="resetList()"&gt;Réinitialiser&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="content" id="content"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="export-bar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;button class="btn lime" onclick="exportPDF('checked')"&gt;PDF — liste validée&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;button class="btn" onclick="exportPDF('missing')"&gt;PDF — à acheter&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;button class="btn" onclick="exportPDF('all')"&gt;PDF — liste complète&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;button class="btn" onclick="exportJSON()"&gt;Exporter JSON&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;div class="modal-bg" id="help-modal"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="modal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;h2&gt;Comment modifier les listes&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;p&gt;Ouvrez ce fichier HTML dans un éditeur de texte (VS Code, Notepad++…). Repérez la variable &lt;strong&gt;DATA&lt;/strong&gt; dans le script. Structure d'un item :&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;pre&gt;{id:"id_unique", name:"Nom de l'item", qty:1, weight:250, tags:["essential"]}&lt;/pre&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;p&gt;&lt;strong&gt;Tags disponibles :&lt;/strong&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;strong&gt;essential&lt;/strong&gt; — item critique&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;strong&gt;safety&lt;/strong&gt; — sécurité&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;strong&gt;shared&lt;/strong&gt; — partagé en cordée&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;strong&gt;comfort&lt;/strong&gt; — optionnel/confort&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;p style="margin-top:8px"&gt;Le champ &lt;strong&gt;weight&lt;/strong&gt; est en grammes. Mettez 0 pour masquer.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="modal-foot"&gt;&lt;button class="btn" onclick="closeHelp()"&gt;Fermer&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1">const DATA = [</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* </span><span class="s2">──</span><span class="s1"> FALAISE / ESCALADE SPORTIVE </span><span class="s2">──────────────────────</span><span class="s1"> */</span></p>
+<p class="p1"><span class="s1">{id:"falaise",name:"Falaise / Sportive",sections:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Équipement individuel",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f01",name:"Baudrier (réglable, 4 anneaux min.)",qty:1,weight:380,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f02",name:"Casque (chute de pierre + choc paroi)",qty:1,weight:260,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f03",name:"Chaussons (serrés dalles, down-turn dévers)",qty:1,weight:290,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f04",name:"Magnésie en poudre + sac à magnésie",qty:1,weight:120,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f05",name:"Grigri 2 + mousqueton HMS à virole",qty:1,weight:175,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f06",name:"Mousqueton HMS à virole (relais, ×2)",qty:2,weight:75,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f07",name:"Couteau / ciseau à corde (urgence)",qty:1,weight:40,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Cordes &amp; dégaines",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f10",name:"Corde simple 9.5–10mm × 70m (dry-treated)",qty:1,weight:3800,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f11",name:"Dégaines courtes 10cm",qty:12,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f12",name:"Dégaines longues 25cm (réduction frottements)",qty:4,weight:95,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f13",name:"Sangle 60cm dyneema + mousqueton (relais)",qty:2,weight:55,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Relais &amp; rappel",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f20",name:"Sangle 120cm dyneema (anneau de relais, ×2)",qty:2,weight:45,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f21",name:"Maillon rapide acier 8mm (rappel, ×2)",qty:2,weight:35,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f22",name:"Cordelette 6mm × 5m (nœud rappel, mouflage)",qty:1,weight:90,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Sacs &amp; logistique",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f30",name:"Sac d'escalade 35–45L",qty:1,weight:900,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f31",name:"Tapis / sac à corde",qty:1,weight:350,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f32",name:"Topo plastifié + photo téléphone (backup)",qty:1,weight:30,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f33",name:"Téléphone chargé (numéros secours + GPS)",qty:1,weight:180,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Vêtements",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f40",name:"Pantalon escalade extensible 4 directions",qty:1,weight:280,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f41",name:"T-shirt technique respirant",qty:1,weight:140,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f42",name:"Veste légère (relais, si fraîcheur)",qty:1,weight:180,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f43",name:"Lunettes soleil cat.3",qty:1,weight:30,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f44",name:"Casquette ou buff (soleil / poussière)",qty:1,weight:50,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f45",name:"Chaussures d'approche (semelle Vibram)",qty:1,weight:620,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Nutrition &amp; eau",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f50",name:"Eau 1.5–2L (bidon ou gourde souple)",qty:1,weight:60,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f51",name:"Barres énergétiques",qty:4,weight:60,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f52",name:"Snacks salés (relais, optionnel)",qty:1,weight:80,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Échauffement &amp; pharmacie",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f60",name:"Strappal 3.8cm (doigts, poignets)",qty:1,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f61",name:"Élastiques résistance (warm-up doigts / épaules)",qty:1,weight:50,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f62",name:"Crème solaire SPF50",qty:1,weight:90,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f63",name:"Stick lèvres SPF (falaise exposée, optionnel)",qty:1,weight:15,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f70",name:"Pansements variés (cloques, éraflures)",qty:5,weight:20,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f71",name:"Compresses stériles (×3)",qty:3,weight:15,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f72",name:"Bétadine",qty:1,weight:40,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f73",name:"Ibuprofène 400mg (tendinites, chocs)",qty:6,weight:20,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"f74",name:"Couverture de survie (urgence / attente secours)",qty:1,weight:50,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1">]},</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p3"><span class="s3">/* </span><span class="s1">──</span><span class="s3"> GRANDE VOIE </span><span class="s1">───────────────────────────────────────</span><span class="s3"> */</span></p>
+<p class="p1"><span class="s1">{id:"gv",name:"Grande Voie",sections:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Équipement individuel",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv01",name:"Baudrier (4 anneaux matériel min.)",qty:1,weight:380,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv02",name:"Casque (chute de pierre + choc paroi)",qty:1,weight:260,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv03",name:"Chaussons confortables (longues voies, pieds longtemps dedans)",qty:1,weight:290,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv04",name:"Magnésie + sac",qty:1,weight:120,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv05",name:"Grigri + mousqueton HMS (assurage tête)",qty:1,weight:230,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv06",name:"Descendeur tube ATC (rappels double brin)",qty:1,weight:70,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv07",name:"Jumar (remontée sur corde, réchappée)",qty:1,weight:175,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv08",name:"Étrier court / pédale (franchissement passage dur)",qty:1,weight:60,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv09",name:"Couteau ou ciseau à corde",qty:1,weight:40,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Cordes &amp; dégaines",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv10",name:"Corde simple 9.5mm × 70m (dry-treated)",qty:1,weight:3800,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv11",name:"Dégaines courtes 10cm (×12)",qty:12,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv12",name:"Dégaines longues 25–40cm (réduction zigzag, ×6)",qty:6,weight:100,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv13",name:"Sangles 60cm dyneema (relais, contournements, ×4)",qty:4,weight:35,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv14",name:"Sangles 120cm dyneema (grands contournements, ×2)",qty:2,weight:55,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Relais &amp; sécurité",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv20",name:"Mousquetons à virole (relais, vaches, ×4)",qty:4,weight:75,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv21",name:"Plaquettes / anneaux rappel rechange (×2)",qty:2,weight:15,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv22",name:"Cordelette 7mm × 5m (autoassurage, mouflage)",qty:1,weight:110,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv23",name:"Maillons rapides acier 7mm (rappels, ×4)",qty:4,weight:35,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Sacs &amp; logistique",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv30",name:"Sac 30–40L (haul léger)",qty:1,weight:700,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv31",name:"Topo plastifié + photo backup",qty:1,weight:30,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv32",name:"Lampe frontale + pile neuve (départ nuit / sortie tardive)",qty:1,weight:85,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv33",name:"Téléphone chargé + numéros secours",qty:1,weight:180,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv34",name:"Talkie-walkie (×2, si longueurs &gt; 50m sans visuel)",qty:2,weight:120,tags:["shared","comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Vêtements",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv40",name:"Pantalon escalade extensible",qty:1,weight:280,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv41",name:"T-shirt technique respirant",qty:1,weight:140,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv42",name:"Polaire légère (relais, exposition nord ou altitude)",qty:1,weight:220,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv43",name:"Coupe-vent léger (si météo incertaine)",qty:1,weight:150,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv44",name:"Gants légers (relais froid, si altitude)",qty:1,weight:60,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv45",name:"Chaussures d'approche",qty:1,weight:620,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Nutrition &amp; eau",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv50",name:"Eau 2L minimum",qty:1,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv51",name:"Barres énergétiques (×6)",qty:6,weight:60,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv52",name:"Nourriture solide (sandwichs, fruits secs)",qty:1,weight:300,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv53",name:"Pastilles purification (urgence bivouac inattendu)",qty:1,weight:15,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Camp &amp; bivouac",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv60",name:"Bivy léger (si nuit en paroi envisagée)",qty:1,weight:400,tags:["comfort","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv61",name:"Couverture de survie double face (urgence / nuit imprévue)",qty:1,weight:90,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Échauffement &amp; pharmacie",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv70",name:"Strappal 3.8cm + bande cohésive",qty:1,weight:100,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv71",name:"Crème solaire SPF50",qty:1,weight:90,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv72",name:"Compeed anti-ampoules",qty:4,weight:10,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv73",name:"Pansements + compresses stériles",qty:1,weight:50,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv74",name:"Bétadine",qty:1,weight:40,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv75",name:"Ibuprofène + paracétamol",qty:1,weight:30,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"gv76",name:"Couverture de survie",qty:1,weight:50,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1">]},</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p3"><span class="s3">/* </span><span class="s1">──</span><span class="s3"> ESCALADE TRAD / TA </span><span class="s1">───────────────────────────────</span><span class="s3"> */</span></p>
+<p class="p1"><span class="s1">{id:"trad",name:"Escalade Trad / TA",sections:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Équipement individuel",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t01",name:"Baudrier (6 anneaux matériel min., type Guide / Avail)",qty:1,weight:400,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t02",name:"Casque",qty:1,weight:260,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t03",name:"Chaussons confortables (longues voies, sensibilité fissures)",qty:1,weight:290,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t04",name:"Magnésie + sac",qty:1,weight:120,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t05",name:"Grigri + mousqueton HMS (assurage tête)",qty:1,weight:230,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t06",name:"Descendeur tube ATC (rappels double brin)",qty:1,weight:70,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t07",name:"Jumar (remontée sur corde, réchappée)",qty:1,weight:175,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t08",name:"Couteau",qty:1,weight:40,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t09",name:"Porte-matériel bandoulière (si 4 anneaux insuffisants)",qty:1,weight:120,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Friends — protections actives",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t10",name:"Friends 0.3 × 2 (microfissures, granite fin)",qty:2,weight:85,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t11",name:"Friends 0.4 × 2",qty:2,weight:90,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t12",name:"Friends 0.5 × 2 (tailles moyennes, doublées)",qty:2,weight:100,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t13",name:"Friends 0.75 × 2 (tailles moyennes, doublées)",qty:2,weight:115,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t14",name:"Friends 1 × 2 (tailles moyennes, doublées)",qty:2,weight:135,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t15",name:"Friends 2 × 1",qty:1,weight:160,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t16",name:"Friends 3 × 1 (grosses fissures, selon voie)",qty:1,weight:220,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t17",name:"Big Bros (offwidth &gt; 3\", selon voie spécifique)",qty:1,weight:300,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Coinceurs — protections passives",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t20",name:"Câblés n°1 à 5 jeu complet (fissures fines)",qty:1,weight:320,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t21",name:"Câblés n°6 à 10 jeu complet (fissures larges)",qty:1,weight:380,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t22",name:"Hexentriques × 3 tailles (fissures irrégulières)",qty:3,weight:95,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t23",name:"Décoinceur tige rigide (indispensable)",qty:1,weight:50,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Cordes &amp; sangles",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t30",name:"Corde à double 8.5mm × 60m dry (2 brins, rappels plein vide)",qty:1,weight:3400,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t31",name:"Dégaines courtes 10cm (×8)",qty:8,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t32",name:"Dégaines extensibles / alpines 25cm (×4)",qty:4,weight:95,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t33",name:"Sangles 60cm dyneema (×4)",qty:4,weight:35,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t34",name:"Sangles 120cm dyneema (×2)",qty:2,weight:55,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t35",name:"Sangle 240cm (contournements, arbres, ×1)",qty:1,weight:80,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t36",name:"Cordelette 7mm × 7m (relais, nœud cabestan)",qty:1,weight:130,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Relais &amp; mousquetons",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t40",name:"Mousquetons à virole (relais, vaches, ×6)",qty:6,weight:75,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t41",name:"Mousquetons HMS à virole (×2)",qty:2,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t42",name:"Maillons rapides acier 7mm (rappels, ×4)",qty:4,weight:35,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t43",name:"Plaquettes / anneaux rappel rechange (×2)",qty:2,weight:15,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t44",name:"Pitons variés (×4, urgence uniquement)",qty:4,weight:90,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t45",name:"Marteau léger (si pitons emportés)",qty:1,weight:240,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Sacs &amp; logistique",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t50",name:"Topo plastifié + photo backup",qty:1,weight:30,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t51",name:"Lampe frontale + pile neuve",qty:1,weight:85,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t52",name:"Téléphone + numéros secours",qty:1,weight:180,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t53",name:"Talkie-walkie (×2, si longueurs hors vue)",qty:2,weight:120,tags:["comfort","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Camp &amp; bivouac",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t54",name:"Bivy léger ou sac de couchage (nuit en paroi / attaque nocturne)",qty:1,weight:600,tags:["comfort","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t55",name:"Couverture de survie (urgence)",qty:1,weight:90,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t56",name:"Réchaud + cartouche 100g + gamelle (si bivouac prévu)",qty:1,weight:340,tags:["comfort","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Vêtements",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t60",name:"Pantalon escalade extensible",qty:1,weight:280,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t61",name:"T-shirt technique respirant",qty:1,weight:140,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t62",name:"Polaire mid-layer (relais, exposition)",qty:1,weight:280,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t63",name:"Coupe-vent imperméable léger (si météo incertaine)",qty:1,weight:200,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t64",name:"Gants légers (relais froid, optionnel)",qty:1,weight:60,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t65",name:"Chaussures d'approche",qty:1,weight:620,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Nutrition &amp; eau",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t70",name:"Eau 2L + pastilles purification",qty:1,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t71",name:"Barres énergétiques (×8)",qty:8,weight:60,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t72",name:"Nourriture solide (fruits secs, sandwichs)",qty:1,weight:400,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Échauffement &amp; pharmacie",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t80",name:"Strappal 3.8cm + bande cohésive",qty:1,weight:100,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t81",name:"Crème solaire SPF50",qty:1,weight:90,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t82",name:"Élastiques résistance (warm-up doigts)",qty:2,weight:40,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t83",name:"Pansements + compresses stériles",qty:1,weight:50,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t84",name:"Bétadine",qty:1,weight:40,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t85",name:"Ibuprofène + paracétamol",qty:1,weight:30,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"t86",name:"Couverture de survie",qty:1,weight:50,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1">]},</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p3"><span class="s3">/* </span><span class="s1">──</span><span class="s3"> ALPINISME ESTIVAL </span><span class="s1">──────────────────────────────────</span><span class="s3"> */</span></p>
+<p class="p1"><span class="s1">{id:"alpi-ete",name:"Alpinisme Estival",sections:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Équipement technique",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae01",name:"Baudrier alpinisme léger (enfilable crampons aux pieds)",qty:1,weight:310,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae02",name:"Casque (chute de pierre + glace)",qty:1,weight:240,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae03",name:"Piolet polyvalent 55–65cm (B-rated, longueur = malléole bras tendu)",qty:1,weight:480,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae04",name:"Crampons 12 pointes auto (C-rating, anti-bottage intégré)",qty:1,weight:680,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae05",name:"Jambières anti-bottage (si crampons sans anti-bottage intégré)",qty:1,weight:40,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae06",name:"Descendeur tube (rappels glacier / rocher)",qty:1,weight:75,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae07",name:"Mousquetons à virole (relais, vaches, ×4)",qty:4,weight:75,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae08",name:"Couteau (corde coincée, urgence)",qty:1,weight:55,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae09",name:"Sac à dos 35–40L (étroit, attaches piolet / crampons)",qty:1,weight:950,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae10",name:"Guêtres légères (neige, pierrier)",qty:1,weight:180,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Cordes &amp; protections",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae11",name:"Corde à double 8.5mm × 60m dry (glacier + rocher)",qty:1,weight:3400,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae12",name:"Dégaines alpines 25cm (×6)",qty:6,weight:85,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae13",name:"Sangles 60cm dyneema (×4)",qty:4,weight:35,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae14",name:"Sangles 120cm dyneema (×2)",qty:2,weight:55,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae15",name:"Broches à glace vis 17cm (×2, si glacier crevassé)",qty:2,weight:105,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae16",name:"Coinceurs câblés jeu n°1–10 (si terrain mixte / arête rocheuse)",qty:1,weight:500,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae17",name:"Friends 0.5 à 2 (×4, si mixte engagé)",qty:4,weight:120,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae18",name:"Cordelette 7mm × 5m (relais, mouflage, sauvetage crevasse)",qty:1,weight:110,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae19",name:"Maillons rapides acier (×4)",qty:4,weight:35,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Navigation &amp; sécurité",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae20",name:"Lampe frontale + pile neuve (départ avant l'aube)",qty:1,weight:85,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae21",name:"GPS ou boussole + carte IGN plastifiée",qty:1,weight:120,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae22",name:"Topo route (papier plastifié)",qty:1,weight:30,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae23",name:"Téléphone chargé + numéros secours",qty:1,weight:180,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae24",name:"Sifflet",qty:1,weight:10,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Camp &amp; bivouac",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae30",name:"Tente légère 2P (ou tarp si beau temps assuré)",qty:1,weight:1400,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae31",name:"Sac de couchage duvet (confort 0°C)",qty:1,weight:850,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae32",name:"Matelas gonflable R3+ (isolation sol neige / pierrier)",qty:1,weight:410,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae33",name:"Réchaud gaz + cartouche 230g (fonte neige incluse)",qty:1,weight:390,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae34",name:"Gamelle + cuillère titane",qty:1,weight:135,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae35",name:"Thermos 0.5L (boisson chaude pour départ nocturne)",qty:1,weight:210,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae36",name:"Sacs poubelle (×2, étanchéité sac + LNT)",qty:2,weight:20,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Vêtements",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae40",name:"Sous-couche mérinos manches longues",qty:1,weight:170,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae41",name:"Polaire mid-layer Fleece 200",qty:1,weight:320,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae42",name:"Veste hardshell Gore-Tex",qty:1,weight:400,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae43",name:"Pantalon softshell extensible (grimpée + marche)",qty:1,weight:340,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae44",name:"Pantalon hardshell (si météo instable / neige)",qty:1,weight:280,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae45",name:"Chaussures alpinisme rigides (semi-auto min.)",qty:1,weight:1450,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae46",name:"Chaussettes laine double peau (×2 paires)",qty:2,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae47",name:"Gants ski légers (grimpée + neige)",qty:1,weight:100,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae48",name:"Bonnet laine (sous casque)",qty:1,weight:60,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae49",name:"Lunettes glacier cat.4 (éblouissement neige, UV altitude)",qty:1,weight:35,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae50",name:"Cagoule (bivouac / vent fort, optionnel)",qty:1,weight:50,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Nutrition &amp; eau",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae51",name:"Eau 2L (gourde souple, pas poche si froid)",qty:1,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae52",name:"Barres énergétiques + gels (×8)",qty:8,weight:60,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae53",name:"Lyophilisés (×2 repas bivouac)",qty:2,weight:120,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae54",name:"Thé / café déshydraté + sucre (matin / soir bivouac)",qty:1,weight:80,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae55",name:"Pastilles purification (fonte neige non bouillie)",qty:1,weight:15,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Échauffement &amp; pharmacie",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae60",name:"Crème solaire glacier SPF50 + stick lèvres SPF",qty:1,weight:100,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae61",name:"Strappal + bande cohésive",qty:1,weight:100,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae62",name:"Trousse premiers secours (commun cordée)",qty:1,weight:250,tags:["essential","safety","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae63",name:"Ibuprofène + paracétamol + aspirine",qty:1,weight:40,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae64",name:"Diamox acétazolamide (anti-MAM, sur ordonnance)",qty:1,weight:20,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ae65",name:"Couverture de survie",qty:1,weight:90,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1">]},</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p3"><span class="s3">/* </span><span class="s1">──</span><span class="s3"> ALPINISME HIVERNAL </span><span class="s1">────────────────────────────────</span><span class="s3"> */</span></p>
+<p class="p1"><span class="s1">{id:"alpi-hiver",name:"Alpinisme Hivernal",sections:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Équipement technique",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah01",name:"Baudrier alpinisme léger (enfilable crampons aux pieds)",qty:1,weight:310,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah02",name:"Casque",qty:1,weight:240,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah03",name:"Piolets techniques courbes (×2, B-rating, poignée déportée)",qty:2,weight:420,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah04",name:"Lames de rechange piolets (×2, vérifier affûtage avant départ)",qty:2,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah05",name:"Crampons 12 pointes griffe avant acier (auto, C-rating)",qty:1,weight:700,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah06",name:"Anti-bottage crampons (si pas intégré)",qty:1,weight:40,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah07",name:"Descendeur tube (rappels glace / mixte)",qty:1,weight:75,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah08",name:"Mousquetons à virole (×6)",qty:6,weight:75,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah09",name:"Couteau",qty:1,weight:55,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah10",name:"Sac à dos 40–45L (étroit, attaches piolets / crampons)",qty:1,weight:1100,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Protections glace &amp; rocher",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah11",name:"Broches à glace vis 17cm (×4, cascade / glace compacte)",qty:4,weight:115,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah12",name:"Broches à glace vis 22cm (×2, glace creuse / épaisse)",qty:2,weight:135,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah13",name:"Porte-broche rapide (×2, changements rapides en tête)",qty:2,weight:45,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah14",name:"Pitons variés (×4, terrain mixte / urgence)",qty:4,weight:90,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah15",name:"Coinceurs câblés jeu complet (si mixte rocheux)",qty:1,weight:500,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah16",name:"Friends 0.5 à 2 (×4, fissures mixte)",qty:4,weight:120,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah17",name:"V-thread Abalakov + fil acier (rappels en glace)",qty:1,weight:25,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Cordes &amp; sangles",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah20",name:"Corde à double 8.5mm × 60m dry (2 brins, rappels cascade)",qty:1,weight:3400,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah21",name:"Cordelette 7mm × 6m (relais, mouflage, sauvetage)",qty:1,weight:130,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah22",name:"Maillons rapides acier (×4)",qty:4,weight:35,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah23",name:"Sangles 60cm dyneema (×4)",qty:4,weight:35,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah24",name:"Sangles 120cm dyneema (×2)",qty:2,weight:55,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah25",name:"Dégaines alpines 25cm (×6)",qty:6,weight:85,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Navigation &amp; sécurité",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah30",name:"Lampe frontale (pile lithium, résiste au froid) + pile neuve",qty:1,weight:90,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah31",name:"GPS + carte IGN plastifiée (orientation brouillard / tempête)",qty:1,weight:130,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah32",name:"Téléphone chargé + batterie externe (froid décharge les batteries)",qty:1,weight:300,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah33",name:"Sifflet",qty:1,weight:10,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah34",name:"DVA + sonde + pelle (si glacier ou risque avalanche)",qty:1,weight:950,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Camp &amp; bivouac",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah40",name:"Tente 4 saisons double toit renforcé (résistance vent 100+ km/h)",qty:1,weight:2100,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah41",name:"Sac de couchage duvet (confort -10°C, pas limite)",qty:1,weight:1150,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah42",name:"Sac intérieur soie (+3–5°C, optionnel)",qty:1,weight:120,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah43",name:"Matelas gonflable R5+ (isolation sol glacé)",qty:1,weight:490,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah44",name:"Réchaud gaz résistant au froid (Snow Peak / MSR Windpro)",qty:1,weight:430,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah45",name:"Cartouches gaz hiver 230g (×2, conso augmentée par le froid)",qty:2,weight:200,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah46",name:"Gamelle + cuillère titane",qty:1,weight:135,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah47",name:"Thermos 1L (boisson chaude, pas de poche à eau — gèle)",qty:1,weight:290,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Vêtements",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah50",name:"Sous-couche technique mérinos (×2 paires complètes)",qty:2,weight:170,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah51",name:"Polaire Fleece 300 ou doudoune active (grimpée, couche 2)",qty:1,weight:420,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah52",name:"Doudoune légère (relais / attente, couche 3)",qty:1,weight:350,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah53",name:"Veste hardshell Gore-Tex (coupe-vent / imperméable, couche 4)",qty:1,weight:450,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah54",name:"Pantalon hardshell avec guêtres intégrées",qty:1,weight:360,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah55",name:"Guêtres hautes imperméables (si pantalon sans guêtres intégrées)",qty:1,weight:280,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah56",name:"Chaussures alpinisme doubles (intérieur amovible, crampon auto)",qty:1,weight:1900,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah57",name:"Chaussettes laine double peau (×2 paires, changer si humides)",qty:2,weight:90,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah58",name:"Gants légers mérinos (couche 1, sous moufles)",qty:1,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah59",name:"Moufles imperméables insoflant (couche 2, attente / vent)",qty:1,weight:150,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah60",name:"Bonnet laine + cagoule (sous casque)",qty:1,weight:110,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah61",name:"Lunettes glacier cat.4 (ou masque ski si blizzard)",qty:1,weight:45,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Nutrition &amp; eau",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah70",name:"Gourdes thermos (×2, pas de poche à eau — gèle)",qty:2,weight:250,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah71",name:"Barres énergétiques résistantes au froid (×10, éviter chocolat)",qty:10,weight:55,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah72",name:"Lyophilisés (×3 repas bivouac)",qty:3,weight:120,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah73",name:"Boissons chaudes déshydratées (thé, soupe)",qty:1,weight:80,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Échauffement &amp; pharmacie",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah80",name:"Crème solaire glacier SPF50 + stick lèvres SPF",qty:1,weight:100,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah81",name:"Crème anti-gel (mains / visage)",qty:1,weight:60,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah82",name:"Strappal + bande cohésive",qty:1,weight:100,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah83",name:"Trousse secours + chauffettes chimiques (commun cordée)",qty:1,weight:320,tags:["essential","safety","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah84",name:"Ibuprofène + paracétamol + aspirine",qty:1,weight:40,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ah85",name:"Couverture de survie (×1 par personne)",qty:1,weight:90,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1">]},</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p3"><span class="s3">/* </span><span class="s1">──</span><span class="s3"> EXPÉDITION </span><span class="s1">────────────────────────────────────────</span><span class="s3"> */</span></p>
+<p class="p1"><span class="s1">{id:"expe",name:"Expédition",sections:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Équipement technique",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex01",name:"Baudrier expé réglable (type Petzl Hirundos / BD Couloir)",qty:1,weight:380,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex02",name:"Casque (chute de pierre + séracs)",qty:1,weight:240,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex03",name:"Piolets techniques courbes (×2, B-rating, lames interchangeables)",qty:2,weight:420,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex04",name:"Crampons 12 pointes acier auto (C-rating, antibotte intégré)",qty:1,weight:720,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex05",name:"Jambières anti-bottage (si crampons sans antibotte intégré)",qty:1,weight:40,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex06",name:"Descendeur tube + Grigri (rappels + assurage)",qty:2,weight:200,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex07",name:"Jumar (×2 par personne, fixe + progressif)",qty:2,weight:175,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex08",name:"Poulies légères (×2, mouflage sauvetage crevasse)",qty:2,weight:65,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex09",name:"Mousquetons à virole (×8)",qty:8,weight:75,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex10",name:"Mousquetons à verrouillage auto (×6)",qty:6,weight:45,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Protections &amp; ancrages",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex20",name:"Broches à glace vis 17cm (×6)",qty:6,weight:115,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex21",name:"Broches à glace vis 22cm (×4, glace creuse)",qty:4,weight:135,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex22",name:"Friends 0.3 à 3 jeu complet doublé (partagé cordée)",qty:1,weight:1800,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex23",name:"Coinceurs câblés jeu complet n°1–10",qty:1,weight:500,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex24",name:"Pitons variés (×8, terrain mixte / urgence)",qty:8,weight:90,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex25",name:"Marteau (pitons + broches glace cassées)",qty:1,weight:240,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex26",name:"Porte-broche rapide (×4)",qty:4,weight:45,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex27",name:"V-thread Abalakov + fil acier (rappels cascade / séracs)",qty:1,weight:25,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex28",name:"Dead-man neige aluminium (×2, ancrage camp / tente)",qty:2,weight:180,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Cordes &amp; sangles",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex30",name:"Corde à double 8.5mm × 60m dry (2 brins, partagé)",qty:1,weight:3400,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex31",name:"Cordelette 7mm × 10m (relais, mouflage, sauvetage crevasse)",qty:1,weight:185,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex32",name:"Sangles 60cm dyneema (×6)",qty:6,weight:35,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex33",name:"Sangles 120cm dyneema (×4)",qty:4,weight:55,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex34",name:"Maillons rapides acier 7mm (×8, rappels + relais)",qty:8,weight:35,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Camp &amp; bivouac",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex40",name:"Tente 4 saisons résistance vent 120+ km/h (ex. MSR Advance Pro)",qty:1,weight:2400,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex41",name:"Sac de couchage expé duvet (confort -15°C, 800+ cuin)",qty:1,weight:1400,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex42",name:"Sac intérieur soie (+3–5°C, optionnel)",qty:1,weight:120,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex43",name:"Matelas gonflable R5+ (sol glacé camp haute altitude)",qty:1,weight:490,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex44",name:"Réchaud gaz résistant vent (type MSR Reactor / Snow Peak)",qty:1,weight:480,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex45",name:"Cartouches gaz 450g (×4, conso importante à froid)",qty:4,weight:450,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex46",name:"Gamelle titane + cuillère (fonte neige incluse)",qty:1,weight:170,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex47",name:"Thermos 1L (boisson chaude entre camps)",qty:1,weight:290,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex48",name:"Sacs poubelle grands (×4, étanchéité + LNT)",qty:4,weight:30,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex49",name:"Piquets neige supplémentaires (×6, haubanage tente vent fort)",qty:6,weight:45,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Navigation &amp; communication",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex50",name:"GPS dédié (itinéraire + trace, ex. Garmin inReach Explorer)",qty:1,weight:150,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex51",name:"Balise détresse satellite (SPOT ou Garmin inReach, SOS + position)",qty:1,weight:115,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex52",name:"Radio VHF / talkie (×2, communication inter-camp / cordée)",qty:2,weight:180,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex53",name:"Téléphone satellite ou eSIM locale (météo, urgences, famille)",qty:1,weight:180,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex54",name:"Carte topo 1/25000 plastifiée",qty:1,weight:60,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex55",name:"Boussole (backup GPS)",qty:1,weight:35,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex56",name:"Lampe frontale (×2, piles lithium) + piles rechange",qty:2,weight:90,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex57",name:"Batterie externe 20 000 mAh (charge GPS, téléphone, radio)",qty:1,weight:430,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex58",name:"Panneau solaire pliable 10W (recharge camp base, expé longue)",qty:1,weight:280,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Sacs &amp; portage",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex60",name:"Sac à dos expé 60–70L (étroit, sangles abdominales larges)",qty:1,weight:1600,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex61",name:"Sac haul (portage camp 2/3, si nécessaire)",qty:1,weight:650,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex62",name:"Sacs étanches internes (×4, protection humidité)",qty:4,weight:80,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex63",name:"Guêtres hautes imperméables (neige profonde, approche)",qty:1,weight:280,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Vêtements",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex70",name:"Sous-couche technique mérinos (×2 paires complètes)",qty:2,weight:170,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex71",name:"Polaire Fleece 300 (couche 2 grimpée)",qty:1,weight:430,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex72",name:"Doudoune légère active 700cuin (couche 3, grimpée technique)",qty:1,weight:380,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex73",name:"Doudoune expé 800cuin+ (bivouac / attente camp)",qty:1,weight:780,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex74",name:"Veste hardshell Gore-Tex Pro (vent + pluie + neige)",qty:1,weight:500,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex75",name:"Pantalon hardshell avec guêtres intégrées",qty:1,weight:380,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex76",name:"Chaussures alpinisme doubles haute altitude (crampon auto obligatoire)",qty:1,weight:2100,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex77",name:"Chaussettes laine (×4 paires, changer quotidiennement)",qty:4,weight:90,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex78",name:"Gants légers + insoflant + moufles (3 couches mains)",qty:3,weight:200,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex79",name:"Bonnet + cagoule + tour de cou",qty:1,weight:130,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex80",name:"Lunettes glacier cat.4 + masque ski (whiteout / blizzard)",qty:1,weight:80,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Nutrition &amp; eau",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex90",name:"Gourdes thermos (×2, pas de poche à eau — gèle)",qty:1,weight:350,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex91",name:"Filtre à eau Sawyer Squeeze (camp base, altitude &lt; 4000m)",qty:1,weight:55,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex92",name:"Lyophilisés (×10 repas, 400–600 kcal chacun)",qty:10,weight:130,tags:["essential","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex93",name:"Barres énergétiques froid (×15, éviter chocolat qui casse)",qty:15,weight:55,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex94",name:"Riz / pâtes / céréales vrac (camp de base)",qty:1,weight:600,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex95",name:"Boissons chaudes déshydratées + électrolytes (réhydratation altitude)",qty:1,weight:120,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Échauffement &amp; pharmacie",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex100",name:"Crème solaire glacier SPF50+ (×3 tubes, renouveler toutes les 2h)",qty:3,weight:90,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex101",name:"Crème anti-gel visage / mains",qty:1,weight:60,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex102",name:"Strappal + bandes cohésives + sparadrap",qty:1,weight:120,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex103",name:"Trousse médicale expé (commun cordée, vérifier dates péremption)",qty:1,weight:600,tags:["essential","safety","shared"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex104",name:"Diamox 250mg acétazolamide (anti-MAM, ordonnance, vérifier péremption)",qty:1,weight:30,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex105",name:"Dexamethasone 4mg injectable (OAP / OCA, urgence absolue)",qty:1,weight:60,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex106",name:"Ibuprofène + paracétamol + aspirine",qty:1,weight:50,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex107",name:"Antibiotiques ciprofloxacine (ordonnance, vérifier péremption)",qty:1,weight:30,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex108",name:"Couvertures de survie (×2, urgence évacuation)",qty:2,weight:90,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"ex109",name:"Sérum physiologique + compresses stériles",qty:1,weight:80,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1">]},</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p3"><span class="s3">/* </span><span class="s1">──</span><span class="s3"> BIKEPACKING PATAGONIE </span><span class="s1">─────────────────────────────</span><span class="s3"> */</span></p>
+<p class="p1"><span class="s1">{id:"bikepacking",name:"Bikepacking",sections:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Vélo &amp; bagagerie",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp01",name:"Trek 1120 (tubeless vérifié, racks montés, braquets OK)",qty:1,weight:14200,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp02",name:"Drybags arrière 8–10L rack Trek (×2, harnais inclus)",qty:2,weight:320,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp03",name:"Frame bag sur mesure triangle 1120 (non universel)",qty:1,weight:180,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp04",name:"Top tube bag (accès rapide snacks / téléphone)",qty:1,weight:90,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp05",name:"Anything cages fourche (×2, triple mounts fourche carbone)",qty:2,weight:55,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp06",name:"Drybag fourche cylindrique 5–6L (×2)",qty:2,weight:130,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp07",name:"Sangles élastiques (×6)",qty:6,weight:25,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Maintenance vélo",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp10",name:"Multi-outil vélo (allen 2–8mm + torx + lame)",qty:1,weight:112,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp11",name:"Kit tubeless (bouchons + mastic + aiguilles)",qty:1,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp12",name:"Recharge liquide tubeless 120ml (NoTubes ou Orange Seal)",qty:1,weight:130,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp13",name:"Chambre à air 29\" (dernier recours, carcasse crevée)",qty:1,weight:210,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp14",name:"Pompe mini + manomètre (valve presta + schrader)",qty:1,weight:135,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp15",name:"Démonte-pneus plastique (×2)",qty:2,weight:15,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp16",name:"Maillon rapide chaîne 12v (×2, compatibilité SLX / SRAM)",qty:2,weight:8,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp17",name:"Demi-chaîne rechange (6 maillons, réparation rupture)",qty:1,weight:30,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp18",name:"Câble dérailleur rechange",qty:1,weight:25,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp19",name:"Huile chaîne wax 30ml (ex. Squirt, conditions variables)",qty:1,weight:35,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp20",name:"Patchs chambre à air (backup si chambre aussi crevée)",qty:1,weight:20,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp21",name:"Câble frein rechange (hydraulique : vérifier fuite avant départ)",qty:1,weight:30,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp22",name:"Plaquettes de frein rechange (×2 paires, Patagonie = conditions boueuses)",qty:2,weight:45,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp23",name:"Petite visserie (zip ties ×10 + vis porte-bagages + vis disques)",qty:1,weight:15,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Navigation &amp; électronique",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp30",name:"GPS vélo (Garmin Edge, traces GPX préchargées offline)",qty:1,weight:90,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp31",name:"Téléphone + OsmAnd / Maps.me offline (backup GPS)",qty:1,weight:180,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp32",name:"Batterie externe 10 000+ mAh (charge GPS + téléphone + lumières)",qty:1,weight:230,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp33",name:"Balise satellite SPOT / Garmin inReach (Patagonie = zones sans réseau)",qty:1,weight:115,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp34",name:"Câbles USB-C + multi-embout",qty:1,weight:50,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp35",name:"Éclairage avant 800+ lm rechargeable USB",qty:1,weight:130,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp36",name:"Feu arrière USB (Knog Blinder ou Lezyne)",qty:1,weight:40,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp37",name:"Carte papier région 1/200000 (backup électronique)",qty:1,weight:60,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Camp &amp; bivouac",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp40",name:"Tente légère 2P résistante vent (Patagonie : vent &gt; 100 km/h possible)",qty:1,weight:1600,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp41",name:"Sac de couchage duvet (confort 0°C, compression max)",qty:1,weight:850,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp42",name:"Matelas gonflable R3+ (sol humide fréquent)",qty:1,weight:410,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp43",name:"Tarp / bâche (pluie horizontale Patagonie, optionnel)",qty:1,weight:350,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Cuisine &amp; eau",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp50",name:"Réchaud gaz léger (MSR Pocket Rocket ou Snow Peak Litemax)",qty:1,weight:300,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp51",name:"Cartouches gaz 230g (×2, prévoir rechange si trip &gt; 5 jours)",qty:2,weight:390,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp52",name:"Gamelle titane 750ml (couvercle sert d'assiette)",qty:1,weight:90,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp53",name:"Spork titane",qty:1,weight:18,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp54",name:"Briquet + allumettes étanches (double sécurité)",qty:1,weight:30,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp55",name:"Filtre Sawyer Squeeze (compatible gourdes souples)",qty:1,weight:55,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp56",name:"Gourdes souples 2L (×2, compatibles Sawyer)",qty:2,weight:65,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp57",name:"Bidons vélo 750ml (×2, 3 emplacements cage sur le 1120)",qty:2,weight:90,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp58",name:"Pastilles purification (backup Sawyer)",qty:1,weight:15,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Vêtements",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp60",name:"Cuissard rembourré (×2, priorité confort selle longue distance)",qty:2,weight:260,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp61",name:"Maillot vélo manches longues (respirant + protection UV)",qty:1,weight:160,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp62",name:"Veste imperméable légère (Patagonie : pluie quotidienne probable)",qty:1,weight:280,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp63",name:"Pantalon imperméable léger (si froid + pluie)",qty:1,weight:240,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp64",name:"Sous-vêtement mérinos (×2, pas d'odeur, chaud même humide)",qty:2,weight:120,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp65",name:"Chaussettes vélo (×3 paires, dont 1 laine pour nuits fraîches)",qty:3,weight:60,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp66",name:"Gants coupe-vent (Patagonie : vent froid constant)",qty:1,weight:80,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp67",name:"Chaussures SPD trail (semelle marche + clipless, ex. Shimano ME5)",qty:1,weight:650,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp68",name:"Bonnet ou buff (sous casque, froid matinal)",qty:1,weight:50,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp69",name:"Vêtements off-bike (T-shirt + short, bivouac / village)",qty:1,weight:240,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp70",name:"Casque VTT (avec protection nuque pour hors-piste)",qty:1,weight:340,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Sécurité &amp; hygiène",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp80",name:"Lunettes soleil cat.3–4 (vent + UV altitude)",qty:1,weight:30,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp81",name:"Couverture de survie (urgence / hypothermie)",qty:1,weight:50,tags:["essential","safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp82",name:"Sifflet d'urgence (signalement)",qty:1,weight:10,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp83",name:"Antivol câble léger (étapes en ville / ravitaillement)",qty:1,weight:200,tags:["comfort"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp84",name:"Savon biodégradable solide (corps + vaisselle)",qty:1,weight:60,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp85",name:"Serviette microfibre S (sèche vite)",qty:1,weight:80,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp86",name:"Papier toilette + sacs zip (LNT, emporter ses déchets)",qty:1,weight:50,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp87",name:"Répulsif DEET 50% (taons Patagonie, très agressifs en été austral)",qty:1,weight:60,tags:[]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{name:"Échauffement &amp; pharmacie",items:[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp90",name:"Crème solaire SPF50 (mains, nuque, oreilles)",qty:1,weight:90,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp91",name:"Chamois cream (prévention irritations selle, quotidiennement)",qty:1,weight:60,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp92",name:"Strappal + bande cohésive (genoux, poignets)",qty:1,weight:100,tags:["essential"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp93",name:"Pansements + compresses stériles",qty:1,weight:50,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp94",name:"Désinfectant gel",qty:1,weight:40,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp95",name:"Ibuprofène + paracétamol",qty:1,weight:30,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:"bp96",name:"Couverture de survie",qty:1,weight:50,tags:["safety"]},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]},</span></p>
+<p class="p1"><span class="s1">]},</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">]; /* fin DATA */</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p3"><span class="s3">/* </span><span class="s1">═══════════════════════════════</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">   </span>ÉTAT &amp; PERSISTANCE</span></p>
+<p class="p3"><span class="s1">═══════════════════════════════</span><span class="s3"> */</span></p>
+<p class="p1"><span class="s1">let listIdx=0, filter='all', collapsed={};</span></p>
+<p class="p1"><span class="s1">const ST={};</span></p>
+<p class="p1"><span class="s1">function ensure(it){ if(!ST[it.id]) ST[it.id]={qty:it.qty,checked:false}; }</span></p>
+<p class="p1"><span class="s1">function gs(it){ ensure(it); return ST[it.id]; }</span></p>
+<p class="p1"><span class="s1">function save(){try{localStorage.setItem('ps2_st',JSON.stringify(ST));localStorage.setItem('ps2_li',listIdx);}catch(e){}}</span></p>
+<p class="p1"><span class="s1">function load(){try{const s=localStorage.getItem('ps2_st');if(s)Object.assign(ST,JSON.parse(s));const l=localStorage.getItem('ps2_li');if(l!==null)listIdx=parseInt(l);}catch(e){}}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p3"><span class="s3">/* </span><span class="s1">═══════════════════════════════</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">   </span>RENDER</span></p>
+<p class="p3"><span class="s1">═══════════════════════════════</span><span class="s3"> */</span></p>
+<p class="p1"><span class="s1">function renderTabs(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('tabs-row').innerHTML=DATA.map((l,i)=&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>`&lt;button class="tab${i===listIdx?' active':''}" onclick="sw(${i})"&gt;${l.name}&lt;/button&gt;`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>).join('');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">function renderStats(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const list=DATA[listIdx];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>let tot=0,done=0,tw=0,dw=0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>list.sections.forEach(s=&gt;s.items.forEach(it=&gt;{const st=gs(it);tot++;const w=(it.weight||0)*st.qty;tw+=w;if(st.checked){done++;dw+=w;}}));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const pct=tot?Math.round(done/tot*100):0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('stats').innerHTML=</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>`&lt;div class="stat-box"&gt;&lt;div class="stat-n lime"&gt;${done}/${tot}&lt;/div&gt;&lt;div class="stat-l"&gt;Validés&lt;/div&gt;&lt;/div&gt;`+</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>`&lt;div class="stat-box"&gt;&lt;div class="stat-n"&gt;${pct}%&lt;/div&gt;&lt;div class="stat-l"&gt;Progression&lt;/div&gt;&lt;/div&gt;`+</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>`&lt;div class="stat-box"&gt;&lt;div class="stat-n"&gt;${fmt(dw)}&lt;/div&gt;&lt;div class="stat-l"&gt;Poids coché&lt;/div&gt;&lt;/div&gt;`+</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>`&lt;div class="stat-box"&gt;&lt;div class="stat-n"&gt;${fmt(tw)}&lt;/div&gt;&lt;div class="stat-l"&gt;Poids total&lt;/div&gt;&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('pct').textContent=pct+'%';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('pbar-fill').style.width=pct+'%';</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">function fmt(g){return g&gt;=1000?(g/1000).toFixed(1)+'kg':g+'g';}</span></p>
+<p class="p1"><span class="s1">function renderContent(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const list=DATA[listIdx];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const q=document.getElementById('q').value.toLowerCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>let html='';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>list.sections.forEach((sec,si)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const key=listIdx+'-'+si;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const open=collapsed[key]!==false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let sc=0,vis=0,sw=0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const rows=sec.items.map(it=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const st=gs(it);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const mq=!q||it.name.toLowerCase().includes(q);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const mf=filter==='all'||(filter==='checked'&amp;&amp;st.checked)||(filter==='missing'&amp;&amp;!st.checked)||(filter==='essential'&amp;&amp;(it.tags||[]).includes('essential'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(mq&amp;&amp;mf)vis++;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(st.checked)sc++;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const w=(it.weight||0)*st.qty;sw+=w;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const tags=(it.tags||[]).map(t=&gt;{const m={essential:'b-e',safety:'b-s',shared:'b-x',comfort:'b-c'};const lb={essential:'essentiel',safety:'sécurité',shared:'partagé',comfort:'confort'};return m[t]?`&lt;span class="badge ${m[t]}"&gt;${lb[t]}&lt;/span&gt;`:''}).join('');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return `&lt;div class="item${st.checked?' done':''}${!(mq&amp;&amp;mf)?' hidden':''}" id="ir-${it.id}"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input type="checkbox" class="cb"${st.checked?' checked':''} onchange="tog('${it.id}',this.checked)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="item-body"&gt;&lt;div class="item-name"&gt;${it.name}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="badges"&gt;${tags}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="qty-ctrl"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button class="q-btn" onclick="cq('${it.id}',-1)"&gt;−&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="q-val"&gt;${st.qty}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button class="q-btn" onclick="cq('${it.id}',1)"&gt;+&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>${it.weight?`&lt;div class="item-w${w&gt;=1000?' heavy':''}"&gt;${fmt(w)}&lt;/div&gt;`:'&lt;div class="item-w"&gt;&lt;/div&gt;'}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}).join('');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(!vis)return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const pct=sec.items.length?Math.round(sc/sec.items.length*100):0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>html+=`&lt;div class="section"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="sec-head" onclick="tc(${si})"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="sec-left"&gt;&lt;span class="sec-arr${open?' open':''}"&gt;</span><span class="s4">▶</span><span class="s1">&lt;/span&gt;&lt;span class="sec-name"&gt;${sec.name}&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="sec-right"&gt;&lt;span class="sec-pct"&gt;${sc}/${sec.items.length}&lt;/span&gt;&lt;div class="sec-mini"&gt;&lt;div class="sec-mini-f" style="width:${pct}%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class="sec-pct"&gt;${fmt(sw)}&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${open?`&lt;div class="items-w"&gt;${rows}&lt;/div&gt;`:''}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(!html)html='&lt;div class="no-res"&gt;Aucun item pour ces critères.&lt;/div&gt;';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('content').innerHTML=html;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">function render(){renderTabs();renderStats();renderContent();}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p3"><span class="s3">/* </span><span class="s1">═══════════════════════════════</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">   </span>ACTIONS</span></p>
+<p class="p3"><span class="s1">═══════════════════════════════</span><span class="s3"> */</span></p>
+<p class="p1"><span class="s1">function sw(i){listIdx=i;save();render();}</span></p>
+<p class="p1"><span class="s1">function setF(f){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>filter=f;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>['all','checked','missing','essential'].forEach(x=&gt;document.getElementById('f-'+x).classList.toggle('on',x===f));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>render();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">function tog(id,v){ST[id]=ST[id]||{};ST[id].checked=v;save();render();}</span></p>
+<p class="p1"><span class="s1">function cq(id,d){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>ST[id]=ST[id]||{};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const def=DATA.flatMap(l=&gt;l.sections.flatMap(s=&gt;s.items)).find(i=&gt;i.id===id)?.qty||1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>ST[id].qty=Math.max(1,(ST[id].qty??def)+d);save();render();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">function tc(si){const k=listIdx+'-'+si;collapsed[k]=collapsed[k]!==false?false:true;render();}</span></p>
+<p class="p1"><span class="s1">function checkAll(){DATA[listIdx].sections.forEach(s=&gt;s.items.forEach(it=&gt;{ensure(it);ST[it.id].checked=true;}));save();render();}</span></p>
+<p class="p1"><span class="s1">function uncheckAll(){DATA[listIdx].sections.forEach(s=&gt;s.items.forEach(it=&gt;{ensure(it);ST[it.id].checked=false;}));save();render();}</span></p>
+<p class="p1"><span class="s1">function resetList(){if(!confirm('Réinitialiser la liste ?'))return;DATA[listIdx].sections.forEach(s=&gt;s.items.forEach(it=&gt;{ST[it.id]={qty:it.qty,checked:false};}));save();render();}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p3"><span class="s3">/* </span><span class="s1">═══════════════════════════════</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">   </span>EXPORT</span></p>
+<p class="p3"><span class="s1">═══════════════════════════════</span><span class="s3"> */</span></p>
+<p class="p1"><span class="s1">function exportPDF(mode){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const list=DATA[listIdx];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const lines=[];let tw=0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>list.sections.forEach(sec=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const its=sec.items.filter(it=&gt;{const st=gs(it);return mode==='all'||(mode==='checked'&amp;&amp;st.checked)||(mode==='missing'&amp;&amp;!st.checked);});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(!its.length)return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>lines.push({type:'sec',name:sec.name});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>its.forEach(it=&gt;{const st=gs(it);const w=(it.weight||0)*st.qty;tw+=w;lines.push({type:'item',it,st,w});});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(!lines.length){alert(mode==='checked'?'Aucun item validé.':mode==='missing'?'Tout est validé !':'Liste vide.');return;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const title=list.name+(mode==='checked'?' — Liste validée':mode==='missing'?' — À acheter':' — Complète');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>let body='';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>lines.forEach(l=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(l.type==='sec'){body+=`&lt;div class="sec"&gt;${l.name}&lt;/div&gt;`;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>else{const{it,st,w}=l;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const cb=mode==='missing'?'&lt;div class="chk"&gt;&lt;/div&gt;':(st.checked?'&lt;div class="chk ok"&gt;</span><span class="s4">✓</span><span class="s1">&lt;/div&gt;':'&lt;div class="chk"&gt;&lt;/div&gt;');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>body+=`&lt;div class="row"&gt;${cb}&lt;div class="nm"&gt;${it.name}&lt;/div&gt;&lt;div class="qty"&gt;×${st.qty}&lt;/div&gt;${w?`&lt;div class="wt"&gt;${fmt(w)}&lt;/div&gt;`:''}&lt;/div&gt;`;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const html=`&lt;!DOCTYPE html&gt;&lt;html lang="fr"&gt;&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;${title}&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1">&lt;style&gt;*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;color:#1a1a1a;padding:20px 24px;max-width:700px;margin:auto}</span></p>
+<p class="p1"><span class="s1">h1{font-size:17px;font-weight:600;margin-bottom:3px}.meta{font-size:10px;color:#888;margin-bottom:16px}</span></p>
+<p class="p1"><span class="s1">.sec{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#666;margin:14px 0 5px;padding-bottom:4px;border-bottom:1px solid #ddd;font-weight:600}</span></p>
+<p class="p1"><span class="s1">.row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:.5px solid #eee}</span></p>
+<p class="p1"><span class="s1">.chk{width:14px;height:14px;border:1px solid #ccc;border-radius:2px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px}</span></p>
+<p class="p1"><span class="s1">.chk.ok{background:#7ec31a;border-color:#7ec31a;color:#fff}</span></p>
+<p class="p1"><span class="s1">.nm{flex:1}.qty{color:#888;min-width:28px;text-align:center}.wt{color:#aaa;min-width:48px;text-align:right;font-size:11px}</span></p>
+<p class="p1"><span class="s1">.total{margin-top:14px;text-align:right;font-size:12px;font-weight:600}.foot{margin-top:6px;font-size:10px;color:#bbb;text-align:right}</span></p>
+<p class="p1"><span class="s1">@media print{body{padding:8px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;h1&gt;${title}&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="meta"&gt;Exporté le ${new Date().toLocaleDateString('fr-FR')} — Total : ${fmt(tw)}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">${body}</span></p>
+<p class="p1"><span class="s1">&lt;div class="foot"&gt;Pack &amp; Summit&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;&lt;/html&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const w=window.open('','_blank','width=750,height=900');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>w.document.write(html);w.document.close();setTimeout(()=&gt;w.print(),400);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">function exportJSON(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const list=JSON.parse(JSON.stringify(DATA[listIdx]));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const a=document.createElement('a');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>a.href=URL.createObjectURL(new Blob([JSON.stringify(list,null,2)],{type:'application/json'}));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>a.download=list.id+'_packlist.json';a.click();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">function openHelp(){document.getElementById('help-modal').classList.add('open');}</span></p>
+<p class="p1"><span class="s1">function closeHelp(){document.getElementById('help-modal').classList.remove('open');}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">load();render();</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
